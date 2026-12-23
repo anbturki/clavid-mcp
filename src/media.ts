@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, realpathSync } from "node:fs";
+import { existsSync, readdirSync, realpathSync, statSync } from "node:fs";
 import path from "node:path";
 import {
   type MediaTools,
@@ -33,11 +33,15 @@ const extensionOf = (file: string) => path.extname(file).toLowerCase();
 
 const REMOTE = /^https?:\/\//;
 
-const isInMedia = (folder: Folder, src: string) => {
+/** The real path of a file in the media folder; undefined when it is missing or leads outside. */
+export const mediaFile = (folder: Folder, src: string) => {
   const file = path.resolve(folder.media, src);
-  if (!existsSync(file)) return false;
-  return realpathSync(file).startsWith(realpathSync(folder.media) + path.sep);
+  if (!existsSync(file) || !statSync(file).isFile()) return undefined;
+  const real = realpathSync(file);
+  return real.startsWith(realpathSync(folder.media) + path.sep) ? real : undefined;
 };
+
+const isInMedia = (folder: Folder, src: string) => mediaFile(folder, src) !== undefined;
 
 /** Refuses a video whose files are missing, outside the media folder or on the web when that is off. */
 export const assertMedia = (folder: Folder, timeline: Timeline, allowRemote: boolean) => {

@@ -39,7 +39,7 @@
   "type": "module",
   "dependencies": {
     "@modelcontextprotocol/server": "^2.3.0",
-    "clavid-engine": "github:anbturki/clavid-engine#72b00dfafe3839b9901fb4f1d969b3073288bdd0",
+    "clavid-engine": "github:anbturki/clavid-engine#efcb51d9b3c186165242fe196af0578aa6806b60",
     "zod": "^4.6.5"
   },
   "devDependencies": {
@@ -50,5 +50,9 @@
     "@types/react-dom": "19.2.3",
     "@types/web": "0.0.166",
     "typescript": "5.9.3"
+  },
+  "exports": {
+    "./workspace": "./src/workspace.ts",
+    "./package.json": "./package.json"
   }
 }
