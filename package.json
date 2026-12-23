@@ -1,0 +1,54 @@
+{
+  "name": "clavid-mcp",
+  "version": "0.1.0",
+  "author": "anbturki",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anbturki/clavid-mcp.git"
+  },
+  "bin": {
+    "clavid-mcp": "src/cli.ts"
+  },
+  "bugs": {
+    "url": "https://github.com/anbturki/clavid-mcp/issues"
+  },
+  "description": "Let your AI agent make and edit videos in a folder on your computer.",
+  "engines": {
+    "bun": ">=1.4"
+  },
+  "files": [
+    "src",
+    "NOTICE"
+  ],
+  "homepage": "https://github.com/anbturki/clavid-mcp#readme",
+  "keywords": [
+    "mcp",
+    "video",
+    "ai-agents",
+    "timeline",
+    "render",
+    "mp4"
+  ],
+  "license": "Apache-2.0",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "bun test"
+  },
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.3.0",
+    "clavid-engine": "github:anbturki/clavid-engine#72b00dfafe3839b9901fb4f1d969b3073288bdd0",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.4.13",
+    "@modelcontextprotocol/client": "^2.3.0",
+    "@types/bun": "^1.4.2",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "@types/web": "0.0.166",
+    "typescript": "5.9.3"
+  }
+}
