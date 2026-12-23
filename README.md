@@ -18,26 +18,16 @@ Cuts from [Clavid Examples](https://github.com/anbturki/clavid-examples). Pictur
 - `ffmpeg` and `ffprobe` on your `PATH`
 - Chromium for Playwright: `bunx playwright-core@1.63.0 install chromium`
 
-## Install
-
-`clavid-mcp` is not on npm yet, so run it from a clone:
-
-```bash
-git clone https://github.com/anbturki/clavid-mcp.git
-cd clavid-mcp
-bun install
-```
-
 ## Connect your agent
 
-Add this to your agent's MCP settings, with the path of your clone and a folder of your choice for the videos:
+Add this to your agent's MCP settings, with a folder of your choice for the videos:
 
 ```json
 {
   "mcpServers": {
     "clavid": {
-      "command": "bun",
-      "args": ["/path/to/clavid-mcp/src/cli.ts", "/path/to/my-videos"]
+      "command": "bunx",
+      "args": ["clavid-mcp", "/path/to/my-videos"]
     }
   }
 }

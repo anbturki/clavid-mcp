@@ -39,7 +39,7 @@
   "type": "module",
   "dependencies": {
     "@modelcontextprotocol/server": "^2.3.0",
-    "clavid-engine": "github:anbturki/clavid-engine#efcb51d9b3c186165242fe196af0578aa6806b60",
+    "clavid-engine": "^0.1.0",
     "zod": "^4.6.5"
   },
   "devDependencies": {
